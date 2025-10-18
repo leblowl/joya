@@ -1,0 +1,15 @@
+{
+    "name": "joya",
+    "dockerFile": "Dockerfile",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/app,type=bind,consistency=cached",
+    "workspaceFolder": "/app",
+    "customizations": {
+        "vscode": {
+          "extensions": [],
+          "settings": {
+            "files.trimTrailingWhitespace": true,
+            "files.insertFinalNewline": true
+          }
+        }
+    }
+  }
