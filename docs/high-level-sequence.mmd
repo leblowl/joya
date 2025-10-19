@@ -1,0 +1,18 @@
+sequenceDiagram
+    Source->>TCPSourceConnector: Send message
+    TCPSourceConnector->>Bus: Publish message
+    Engine->>Bus: Fetch message
+    Engine->>Engine: Parse message
+    Engine->>Engine: Create Envelope with metadata
+    Engine->>Bus: Publish Envelope
+    PipelineWorker->>Bus: Fetch Envelope
+    PipelineWorker->>PipelineWorker: Process Envelope
+    PipelineWorker->>Bus: Publish Envelope
+    TCPSinkConnector->>Bus: Fetch Envelope
+    TCPSinkConnector->>Sink: Send message
+    TCPSinkConnector->>Bus: Publish sink response
+    PipelineWorker->>Bus: Fetch sink response
+    PipelineWorker->>PipelineWorker: Create source response (ACK)
+    PipelineWorker->>Bus: Publish source response (ACK)
+    TCPSourceConnector->>Bus: Fetch source response (ACK)
+    TCPSourceConnector->>Source: Send response

@@ -1,0 +1,27 @@
+flowchart
+    subgraph Backend[Backend]
+        subgraph Engine[Engine]
+            Core[Core 🧠]
+            API[API]
+            Database[(Database 💾)]
+            subgraph Connectors[Connectors]
+                SourceConnector[Source Connector 🔌]
+                SinkConnector[Sink Connector 🔌]
+            end
+        end
+        PipelineWorker[Pipeline Worker ⚙️]
+        Bus[(Bus 🧮)]
+    end
+
+    subgraph Application
+        direction TB
+        Backend
+        Frontend
+    end
+
+    SourceConnector -->|publish/fetch| Bus
+    Core -->|publish/fetch| Bus
+    Core -->|read/write| Database
+    PipelineWorker -->|publish/fetch| Bus
+    SinkConnector -->|publish/fetch| Bus
+    Frontend -->|read/write| API
